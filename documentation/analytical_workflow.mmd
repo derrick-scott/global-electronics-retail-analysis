@@ -1,0 +1,36 @@
+
+%%{init: {
+  "theme": "base",
+  "fontFamily": "Inter",
+  "themeVariables": {
+    "fontFamily": "Inter",
+    "fontSize": "15px",
+    "lineColor": "#8A8A8A",
+    "primaryTextColor": "#FFFFFF"
+  },
+  "flowchart": {
+    "nodeSpacing": 18,
+    "rankSpacing": 25,
+    "curve": "linear",
+    "htmlLabels": true
+  }
+}}%%
+
+flowchart TB
+
+    A(["1. Source CSV files"]):::data
+    B["2. SQL Server staging tables<br/>(stg)"]:::process
+    C["3. Typed relational tables<br/>(dbo)"]:::process
+    D["4a. SQL data-quality checks"]:::analysis
+    E["4b. SQL business analysis"]:::analysis
+    F["5. Python validation and<br/>exploratory analysis"]:::analysis
+    G(["6. Summary CSV exports"]):::data
+    H["7. Power BI data model<br/>(imports dbo tables)"]:::process
+    I(["8. Interactive four-page<br/>Power BI report"]):::data
+    J(["9. Findings, interpretation,<br/>and documentation"]):::data
+
+    A --> B --> C --> D --> E --> F --> G --> H --> I --> J
+
+    classDef data fill:#666666,stroke:#666666,color:#FFFFFF,stroke-width:1.5px
+    classDef process fill:#085042,stroke:#085042,color:#FFFFFF,stroke-width:1.5px
+    classDef analysis fill:#3c3489,stroke:#3c3489,color:#FFFFFF,stroke-width:1.5px
