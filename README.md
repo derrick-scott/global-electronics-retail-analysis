@@ -9,6 +9,8 @@ A business intelligence and analytics project examining sales performance, produ
  
 **[Portfolio](https://derrick-scott.github.io/) · [LinkedIn](https://www.linkedin.com/in/derrick-scott-980109236/) · [GitHub](https://github.com/derrick-scott)**
  
+**[Documentation Guide](documentation/README.md) · [Data Dictionary](documentation/data_dictionary.md) · [Methodology](documentation/methodology.md) · [Findings](documentation/findings.md)**
+ 
 ---
  
 ## Overview
@@ -45,10 +47,91 @@ Sales totals alone do not explain how a business is performing. This analysis he
 - Distinguish observed patterns from causes the dataset cannot establish.
  
 ## Analytical Workflow
- 
-![Analytical workflow from source CSV files through SQL Server, Python, and Power BI to documented findings](images/analytical_workflow.png)
- 
-*Arrows show the order of work. Power BI imports the typed `dbo` tables directly from SQL Server, not the CSV exports.* [Mermaid source](documentation/analytical_workflow.mmd)
+
+```mermaid
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif",
+    "fontSize": "14px",
+    "lineColor": "#6E7781",
+    "primaryTextColor": "#FFFFFF"
+  },
+  "flowchart": {
+    "nodeSpacing": 35,
+    "rankSpacing": 45,
+    "curve": "basis",
+    "padding": 14,
+    "htmlLabels": false
+  }
+}}%%
+
+flowchart TB
+
+    subgraph Ingestion["1. Data Ingestion & Modeling"]
+        direction TB
+        A(["Source CSV files"]):::io
+        B["SQL staging tables (stg)"]:::process
+        C["Typed relational tables (dbo)"]:::process
+        A --> B --> C
+    end
+
+    subgraph Workstreams["2. Analysis & Reporting Tracks"]
+        direction TB
+        D{"SQL data-quality checks"}:::analysis
+        E["SQL business analysis"]:::analysis
+        F["Python validation & EDA"]:::analysis
+        G(["Summary CSV exports"]):::io
+        H["Power BI data model"]:::process
+        I(["Four-page Power BI report"]):::io
+
+        D --> E
+        F --> G
+        H --> I
+    end
+
+    C --> D
+    C --> F
+    C --> H
+
+    J(["Findings and documentation"]):::output
+
+    D --> J
+    E --> J
+    F --> J
+    G --> J
+    I --> J
+
+    subgraph Legend["Legend"]
+        direction LR
+        L1(["Input / Export"]):::legendIO
+        L2["Data Processing"]:::legendProcess
+        L3{"Analysis / Quality Gate"}:::legendAnalysis
+        L4(["Final Deliverable"]):::legendOutput
+        L1 ~~~ L2 ~~~ L3 ~~~ L4
+    end
+
+    J ~~~ Legend
+
+    %% Node Styles (Balanced mid-tones for GitHub Light & Dark Mode)
+    classDef io fill:#475569,stroke:#94A3B8,color:#FFFFFF,stroke-width:1.5px,font-weight:500
+    classDef process fill:#0F766E,stroke:#2DD4BF,color:#FFFFFF,stroke-width:1.5px,font-weight:500
+    classDef analysis fill:#4338CA,stroke:#818CF8,color:#FFFFFF,stroke-width:1.5px,font-weight:500
+    classDef output fill:#B45309,stroke:#FBBF24,color:#FFFFFF,stroke-width:2px,font-weight:600
+
+    %% Legend Styles
+    classDef legendIO fill:#475569,stroke:#94A3B8,color:#FFFFFF,font-size:11px,stroke-width:1px
+    classDef legendProcess fill:#0F766E,stroke:#2DD4BF,color:#FFFFFF,font-size:11px,stroke-width:1px
+    classDef legendAnalysis fill:#4338CA,stroke:#818CF8,color:#FFFFFF,font-size:11px,stroke-width:1px
+    classDef legendOutput fill:#B45309,stroke:#FBBF24,color:#FFFFFF,font-size:11px,stroke-width:1px
+
+    %% Subgraph Container Styles (Transparent fill keeps GitHub titles readable in both modes)
+    style Ingestion fill:transparent,stroke:#6E7781,stroke-width:1.5px,stroke-dasharray: 4 4
+    style Workstreams fill:transparent,stroke:#6E7781,stroke-width:1.5px,stroke-dasharray: 4 4
+    style Legend fill:transparent,stroke:#6E7781,stroke-width:1px,font-size:11px
+```
+
+Gray nodes represent inputs and outputs, green nodes represent processing stages, and purple nodes represent analysis or validation gates. Rounded nodes mark inputs and outputs, rectangles mark processing or analysis stages, and the diamond marks the SQL data-quality gate. The compact legend uses smaller labels to keep attention on the workflow. Arrows show the direction of data and work: Python produces the summary CSV exports, while Power BI imports the typed `dbo` tables directly from SQL Server. The [editable Mermaid source](documentation/analytical_workflow.mmd) is kept alongside this README diagram; no separate workflow PNG is maintained.
  
 ## Features
  
@@ -90,6 +173,20 @@ Physical store activity and online delivery performance.
  
 ![Store and Delivery Operations](images/store_delivery_operations.png)
  
+## Python Chart Gallery
+
+The notebook exports five interactive Plotly charts as HTML files in `figures/`. Open the [chart gallery](figures/index.html) locally after running the notebook, or open an individual chart:
+
+| Chart | HTML artifact |
+|---|---|
+| Annual units sold | [`annual_units_sold.html`](figures/annual_units_sold.html) |
+| Units sold by sales channel | [`units_sold_by_channel.html`](figures/units_sold_by_channel.html) |
+| Estimated gross profit by category | [`estimated_gross_profit_by_category.html`](figures/estimated_gross_profit_by_category.html) |
+| Monthly unit sales | [`monthly_unit_sales.html`](figures/monthly_unit_sales.html) |
+| Online delivery-time distribution | [`online_delivery_time_distribution.html`](figures/online_delivery_time_distribution.html) |
+
+GitHub does not embed interactive HTML files inside a README. The notebook still displays its charts inline; the HTML gallery is intended for local viewing or static-site hosting (for example, GitHub Pages). The README uses selected Power BI screenshots rather than duplicating every notebook chart as a PNG.
+
 ## Key Findings
  
 ### Sales Performance
@@ -146,11 +243,18 @@ global-electronics-retail-analysis/
 │   ├── findings.md
 │   └── methodology.md
 ├── images/
-│   ├── analytical_workflow.png
 │   ├── executive_overview.png
 │   ├── product_performance.png
 │   ├── customer_geographic_analysis.png
 │   └── store_delivery_operations.png
+├── figures/                         # generated by the Python notebook
+│   ├── index.html                    # local chart gallery
+│   ├── annual_units_sold.html
+│   ├── units_sold_by_channel.html
+│   ├── estimated_gross_profit_by_category.html
+│   ├── monthly_unit_sales.html
+│   ├── online_delivery_time_distribution.html
+│   └── plotly.min.js                 # shared Plotly runtime
 ├── outputs/
 │   ├── annual_performance.csv
 │   ├── category_performance.csv
@@ -193,6 +297,7 @@ The source CSV files and local SQL Server database are not included.
 | SQL scripts | Database setup, data loading, validation, and business analysis |
 | Jupyter notebook | Python profiling, validation, analysis, and visualizations |
 | CSV outputs | Reusable summary datasets |
+| Interactive chart gallery | Five Plotly charts exported as HTML, plus a local gallery page |
 | Power BI report | Interactive business reporting |
 | Documentation | Definitions, methodology, findings, and limitations |
  
@@ -226,7 +331,7 @@ The source CSV files and local SQL Server database are not included.
 3. Create an empty `GlobalElectronics` database in SQL Server, then run `sql/00_create_tables.sql` to create the schemas, tables, and keys.
 4. In `sql/01_load_staging.sql`, replace `C:\path\to\data\` with your CSV folder, then run it to load the `stg` tables. It clears existing staging data first.
 5. Run `sql/02_load_staging_to_dbo.sql` to load the typed `dbo` tables, then run scripts `03` through `11` in numerical order.
-6. Open `python/data_analysis.ipynb`, update the connection settings if needed, and run all cells. Run it from the `python/` directory so exports are written to `outputs/`.
+6. Open `python/data_analysis.ipynb`, update the connection settings if needed, and run all cells from the repository root or the `python/` directory. The notebook writes five summary CSV files to `outputs/` and five interactive Plotly HTML charts plus `index.html` and the shared Plotly runtime to `figures/`.
 7. Open `Global Electronics Retail Analysis.pbix` and update the SQL Server connection if needed.
  
 ## Project Deliverables
@@ -235,6 +340,7 @@ The source CSV files and local SQL Server database are not included.
 - Three SQL setup and load scripts, plus nine covering data quality and business analysis.
 - Python notebook with validation, metrics, visualizations, and exports.
 - Five summary CSV files.
+- Five interactive Plotly HTML charts and a local chart gallery.
 - Four-page Power BI report.
 - Data dictionary, methodology, findings, and workflow diagram.
  
@@ -242,17 +348,18 @@ The source CSV files and local SQL Server database are not included.
  
 This is an independent portfolio analysis of a global electronics retail dataset, designed to demonstrate an end-to-end workflow across relational data preparation, SQL analysis, Python validation, and Power BI reporting.
  
-## Author
- 
-**Derrick Scott**
- 
-- [Portfolio](https://derrick-scott.github.io/)
-- [LinkedIn](https://www.linkedin.com/in/derrick-scott-980109236/)
-- [GitHub](https://github.com/derrick-scott)
- 
 ## Certificate
  
 **IBM Data Analyst Professional Certificate**
  
 [View Certificate](https://coursera.org/share/7ff1b11bbe1327c2e8d815bbcdf52150)
- 
+
+---
+
+## Author
+
+**Derrick Scott**
+
+[Portfolio](https://derrick-scott.github.io/)\
+| [LinkedIn](https://www.linkedin.com/in/derrick-scott-980109236/)\
+| [GitHub](https://github.com/derrick-scott)

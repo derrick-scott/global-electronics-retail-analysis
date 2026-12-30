@@ -1,4 +1,7 @@
 # Data Dictionary
+
+**[Project README](../README.md) · [Documentation Guide](README.md) · [Data Dictionary](data_dictionary.md) · [Methodology](methodology.md) · [Findings](findings.md)**
+
  
 ## Project: Global Electronics Retail Analysis
  
@@ -105,4 +108,13 @@ The source table labeled "Exchange Rates" is named `Exchange_Rates` in SQL Serve
 - Product costs and list prices are already in USD.
 - `Sales` has no transaction revenue or discount field, and returns are not accounted for. Financial figures are estimates, not realized revenue or accounting profit.
 - Customer names and other identifying fields should not appear in public analysis outputs.
- 
+
+---
+
+## Author
+
+**Derrick Scott**
+
+[Portfolio](https://derrick-scott.github.io/)\
+| [LinkedIn](https://www.linkedin.com/in/derrick-scott-980109236/)\
+| [GitHub](https://github.com/derrick-scott)

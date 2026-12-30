@@ -1,4 +1,7 @@
 # Documentation Guide
+
+**[Project README](../README.md) · [Documentation Guide](README.md) · [Data Dictionary](data_dictionary.md) · [Methodology](methodology.md) · [Findings](findings.md)**
+
  
 ## Purpose
  
@@ -12,16 +15,12 @@ This guide defines a consistent documentation approach for analytical projects, 
 | [`data_dictionary.md`](data_dictionary.md) | Source-provided field descriptions, plus separate notes on grain, keys, and relationships |
 | [`methodology.md`](methodology.md) | Data preparation, quality checks, calculations, modeling, tools, limitations |
 | [`findings.md`](findings.md) | Results, comparisons, interpretation, caveats |
-| [`analytical_workflow.mmd`](analytical_workflow.mmd) | Editable Mermaid source for `images/analytical_workflow.png` |
+| [`analytical_workflow.mmd`](analytical_workflow.mmd) | Editable Mermaid source for the workflow diagram embedded in the main README |
  
-The analysis notebook is `python/data_analysis.ipynb`.
+The analysis notebook is `python/data_analysis.ipynb`. Running it generates five summary CSV files in `outputs/` and five interactive Plotly HTML charts plus a local gallery in `figures/`. Open `figures/index.html` in a browser to view the charts locally.
  
-To regenerate the diagram after editing it (requires Mermaid CLI), run from the repository root:
- 
-```bash
-mmdc -i documentation/analytical_workflow.mmd -o images/analytical_workflow.png -b white -s 3
-```
- 
+The workflow is rendered directly from a Mermaid code block in the main README, so a separate PNG export is not required. When changing the diagram, update `analytical_workflow.mmd` and keep the README code block synchronized. Use a restrained set of shapes: rounded nodes for inputs and outputs, rectangles for processing or analysis stages, and a diamond for a validation gate. Keep labels as plain text without HTML line breaks, and keep the legend smaller than the main workflow nodes for better compatibility and visual hierarchy across Markdown preview extensions.
+
 ## Documentation Principles
  
 1. **Start with the business context.** Explain the problem, audience, and questions before tools or code.
@@ -42,7 +41,9 @@ mmdc -i documentation/analytical_workflow.mmd -o images/analytical_workflow.png 
 - Use `snake_case` file names unless an existing convention differs.
 - Use relative paths for repository assets.
 - Keep machine paths, credentials, and customer-identifying data out of public documentation.
-- Put author and professional links in the README only, and list only relevant credentials.
+- End each published Markdown document with a consistent author section.
+- Use the same three professional links in each author section, separated by vertical bars and line breaks.
+- Keep project-specific credentials in the main README.
  
 ## Review Checklist
  
@@ -56,6 +57,17 @@ Before publishing:
 - [ ] Limitations are visible and not overstated.
 - [ ] Setup instructions work on a different machine.
 - [ ] Screenshots and linked assets exist at the referenced paths.
+- [ ] Generated chart HTML files and the local gallery match the notebook's current visualizations.
+- [ ] The Mermaid source and README workflow diagram are synchronized; no obsolete workflow PNG is referenced.
 - [ ] No local paths, secrets, or unnecessary personal data are exposed.
 - [ ] All documents agree on date ranges, terminology, and metric definitions.
- 
+
+---
+
+## Author
+
+**Derrick Scott**
+
+[Portfolio](https://derrick-scott.github.io/)\
+| [LinkedIn](https://www.linkedin.com/in/derrick-scott-980109236/)\
+| [GitHub](https://github.com/derrick-scott)

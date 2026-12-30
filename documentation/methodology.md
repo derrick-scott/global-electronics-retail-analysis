@@ -1,10 +1,13 @@
 # Methodology
+
+**[Project README](../README.md) · [Documentation Guide](README.md) · [Data Dictionary](data_dictionary.md) · [Methodology](methodology.md) · [Findings](findings.md)**
+
  
 ## Project: Global Electronics Retail Analysis
  
 This document explains the data preparation, validation, analytical methods, and reporting workflow. Each metric has a defined grain, calculation, and limitation.
  
-![Analytical workflow](../images/analytical_workflow.png)
+The project-level workflow is shown in the [main README](../README.md#analytical-workflow); its editable Mermaid source is [`analytical_workflow.mmd`](analytical_workflow.mmd).
  
 ## 1. Project Objective
  
@@ -101,7 +104,9 @@ The notebook `python/data_analysis.ipynb` connects to the `GlobalElectronics` da
 5. Derives estimated financial measures, year, month, and channel.
 6. Reproduces selected overall, annual, channel, category, and monthly metrics.
 7. Builds an order-level online delivery dataset.
-8. Creates charts and exports summary CSV files to `outputs/`.
+8. Creates five Plotly charts and exports each as an HTML file to `figures/`.
+9. Builds `figures/index.html`, a local gallery page that embeds the exported charts.
+10. Exports the five summary CSV files to `outputs/`.
  
 Python complements the SQL analysis and does not duplicate all of it.
  
@@ -123,6 +128,10 @@ A synchronized Year slicer filters the pages. Report totals were checked against
 ## 8. Outputs and Reproducibility
  
 `outputs/` contains `annual_performance.csv`, `category_performance.csv`, `channel_performance.csv`, `monthly_performance.csv`, and `delivery_summary.csv`.
+
+`figures/` contains five interactive Plotly HTML charts: `annual_units_sold.html`, `units_sold_by_channel.html`, `estimated_gross_profit_by_category.html`, `monthly_unit_sales.html`, and `online_delivery_time_distribution.html`. The notebook also generates `index.html` as a local gallery and one shared `plotly.min.js` runtime file so the Plotly library is not duplicated inside every chart. Open `figures/index.html` in a browser to view the gallery locally. GitHub README pages do not embed these interactive HTML files; they can be hosted as a static site with GitHub Pages if browser-based sharing is desired.
+
+The project links to the HTML gallery rather than creating PNG copies of every notebook chart. The README already contains selected Power BI screenshots; additional static chart images can be added later if a specific chart materially strengthens the portfolio overview.
  
 Reproduction requires the source CSV files, a SQL Server database with the `stg` and `dbo` schemas, the packages in `requirements.txt`, Jupyter Notebook, ODBC Driver 18 for SQL Server, and Power BI Desktop. Table-creation and load scripts are in `sql/`; the source CSV files are not included.
  
@@ -145,4 +154,13 @@ Reproduction requires the source CSV files, a SQL Server database with the `stg`
 - Returning customer share is not a retention rate.
 - Customer activity measures are cumulative and not tenure-adjusted.
 - Results should not be generalized to the wider electronics market.
- 
+
+---
+
+## Author
+
+**Derrick Scott**
+
+[Portfolio](https://derrick-scott.github.io/)\
+| [LinkedIn](https://www.linkedin.com/in/derrick-scott-980109236/)\
+| [GitHub](https://github.com/derrick-scott)

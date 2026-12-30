@@ -1,36 +1,80 @@
-
 %%{init: {
   "theme": "base",
-  "fontFamily": "Inter",
   "themeVariables": {
-    "fontFamily": "Inter",
-    "fontSize": "15px",
-    "lineColor": "#8A8A8A",
+    "fontFamily": "-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif",
+    "fontSize": "14px",
+    "lineColor": "#6E7781",
     "primaryTextColor": "#FFFFFF"
   },
   "flowchart": {
-    "nodeSpacing": 18,
-    "rankSpacing": 25,
-    "curve": "linear",
-    "htmlLabels": true
+    "nodeSpacing": 35,
+    "rankSpacing": 45,
+    "curve": "basis",
+    "padding": 14,
+    "htmlLabels": false
   }
 }}%%
 
 flowchart TB
 
-    A(["1. Source CSV files"]):::data
-    B["2. SQL Server staging tables<br/>(stg)"]:::process
-    C["3. Typed relational tables<br/>(dbo)"]:::process
-    D["4a. SQL data-quality checks"]:::analysis
-    E["4b. SQL business analysis"]:::analysis
-    F["5. Python validation and<br/>exploratory analysis"]:::analysis
-    G(["6. Summary CSV exports"]):::data
-    H["7. Power BI data model<br/>(imports dbo tables)"]:::process
-    I(["8. Interactive four-page<br/>Power BI report"]):::data
-    J(["9. Findings, interpretation,<br/>and documentation"]):::data
+    subgraph Ingestion["1. Data Ingestion & Modeling"]
+        direction TB
+        A(["Source CSV files"]):::io
+        B["SQL staging tables (stg)"]:::process
+        C["Typed relational tables (dbo)"]:::process
+        A --> B --> C
+    end
 
-    A --> B --> C --> D --> E --> F --> G --> H --> I --> J
+    subgraph Workstreams["2. Analysis & Reporting Tracks"]
+        direction TB
+        D{"SQL data-quality checks"}:::analysis
+        E["SQL business analysis"]:::analysis
+        F["Python validation & EDA"]:::analysis
+        G(["Summary CSV exports"]):::io
+        H["Power BI data model"]:::process
+        I(["Four-page Power BI report"]):::io
 
-    classDef data fill:#666666,stroke:#666666,color:#FFFFFF,stroke-width:1.5px
-    classDef process fill:#085042,stroke:#085042,color:#FFFFFF,stroke-width:1.5px
-    classDef analysis fill:#3c3489,stroke:#3c3489,color:#FFFFFF,stroke-width:1.5px
+        D --> E
+        F --> G
+        H --> I
+    end
+
+    C --> D
+    C --> F
+    C --> H
+
+    J(["Findings and documentation"]):::output
+
+    D --> J
+    E --> J
+    F --> J
+    G --> J
+    I --> J
+
+    subgraph Legend["Legend"]
+        direction LR
+        L1(["Input / Export"]):::legendIO
+        L2["Data Processing"]:::legendProcess
+        L3{"Analysis / Quality Gate"}:::legendAnalysis
+        L4(["Final Deliverable"]):::legendOutput
+        L1 ~~~ L2 ~~~ L3 ~~~ L4
+    end
+
+    J ~~~ Legend
+
+    %% Node Styles (Balanced mid-tones for GitHub Light & Dark Mode)
+    classDef io fill:#475569,stroke:#94A3B8,color:#FFFFFF,stroke-width:1.5px,font-weight:500
+    classDef process fill:#0F766E,stroke:#2DD4BF,color:#FFFFFF,stroke-width:1.5px,font-weight:500
+    classDef analysis fill:#4338CA,stroke:#818CF8,color:#FFFFFF,stroke-width:1.5px,font-weight:500
+    classDef output fill:#B45309,stroke:#FBBF24,color:#FFFFFF,stroke-width:2px,font-weight:600
+
+    %% Legend Styles
+    classDef legendIO fill:#475569,stroke:#94A3B8,color:#FFFFFF,font-size:11px,stroke-width:1px
+    classDef legendProcess fill:#0F766E,stroke:#2DD4BF,color:#FFFFFF,font-size:11px,stroke-width:1px
+    classDef legendAnalysis fill:#4338CA,stroke:#818CF8,color:#FFFFFF,font-size:11px,stroke-width:1px
+    classDef legendOutput fill:#B45309,stroke:#FBBF24,color:#FFFFFF,font-size:11px,stroke-width:1px
+
+    %% Subgraph Container Styles (Transparent fill keeps GitHub titles readable in both modes)
+    style Ingestion fill:transparent,stroke:#6E7781,stroke-width:1.5px,stroke-dasharray: 4 4
+    style Workstreams fill:transparent,stroke:#6E7781,stroke-width:1.5px,stroke-dasharray: 4 4
+    style Legend fill:transparent,stroke:#6E7781,stroke-width:1px,font-size:11px

@@ -1,4 +1,7 @@
 # Findings
+
+**[Project README](../README.md) · [Documentation Guide](README.md) · [Data Dictionary](data_dictionary.md) · [Methodology](methodology.md) · [Findings](findings.md)**
+
  
 ## Project: Global Electronics Retail Analysis
  
@@ -318,4 +321,13 @@ Average delivery times were relatively high and variable throughout 2016, declin
 ### Interpretation and limitations
  
 The dataset does not explain what caused the improvement. Delivery duration is measured in calendar days, not business days. The 2021 results cover only 138 orders from January 1 through February 20 and should not be compared with full-year results.
- 
+
+---
+
+## Author
+
+**Derrick Scott**
+
+[Portfolio](https://derrick-scott.github.io/)\
+| [LinkedIn](https://www.linkedin.com/in/derrick-scott-980109236/)\
+| [GitHub](https://github.com/derrick-scott)
