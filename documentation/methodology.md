@@ -161,6 +161,6 @@ Reproduction requires the source CSV files, a SQL Server database with the `stg`
 
 **Derrick Scott**
 
-[Portfolio](https://derrick-scott.github.io/)\
-| [LinkedIn](https://www.linkedin.com/in/derrick-scott-980109236/)\
+[Portfolio](https://derrick-scott.github.io/)
+| [LinkedIn](https://www.linkedin.com/in/derrick-scott-980109236/)
 | [GitHub](https://github.com/derrick-scott)

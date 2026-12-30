@@ -347,12 +347,6 @@ The source CSV files and local SQL Server database are not included.
 ## Origin
  
 This is an independent portfolio analysis of a global electronics retail dataset, designed to demonstrate an end-to-end workflow across relational data preparation, SQL analysis, Python validation, and Power BI reporting.
- 
-## Certificate
- 
-**IBM Data Analyst Professional Certificate**
- 
-[View Certificate](https://coursera.org/share/7ff1b11bbe1327c2e8d815bbcdf52150)
 
 ---
 
@@ -360,6 +354,12 @@ This is an independent portfolio analysis of a global electronics retail dataset
 
 **Derrick Scott**
 
-[Portfolio](https://derrick-scott.github.io/)\
-| [LinkedIn](https://www.linkedin.com/in/derrick-scott-980109236/)\
+[Portfolio](https://derrick-scott.github.io/)
+| [LinkedIn](https://www.linkedin.com/in/derrick-scott-980109236/)
 | [GitHub](https://github.com/derrick-scott)
+
+## Certificate
+ 
+IBM: Data Analyst Professional Certificate
+ 
+https://coursera.org/share/7ff1b11bbe1327c2e8d815bbcdf52150
